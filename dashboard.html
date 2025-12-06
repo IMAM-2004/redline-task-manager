@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <style>
+        
+        body { transition: background-color 0.5s ease, color 0.5s ease; }
+
+       
+        [data-bs-theme="light"] body { background-color: #f0f2f5 !important; color: #212529 !important; }
+        [data-bs-theme="dark"] body { background: linear-gradient(135deg, #000000 0%, #1a0505 100%) !important; color: #ffffff !important; }
+
+        
+        .glass-nav {
+            background: rgba(20, 20, 20, 0.8) !important;
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .navbar-nav .nav-link { color: #aaa !important; font-weight: 500; transition: 0.3s; }
+        .navbar-nav .nav-link:hover, .navbar-nav .nav-link.active { color: #dc3545 !important; }
+
+        
+        .hero-banner {
+            background: linear-gradient(135deg, #8a0e18 0%, #1a0505 100%);
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(138, 14, 24, 0.3);
+        }
+        
+        .hero-pattern {
+            position: absolute;
+            top: -50px; right: -50px;
+            font-size: 15rem;
+            opacity: 0.1;
+            color: white;
+            transform: rotate(-15deg);
+        }
+
+        .profile-img-glow {
+            width: 110px; height: 110px;
+            object-fit: cover;
+            border: 4px solid rgba(255,255,255,0.2);
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        
+        .stat-card-red {
+            background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 10px 20px rgba(255, 75, 43, 0.3);
+            transition: transform 0.3s;
+            color: white !important;
+        }
+        
+        .stat-card-blue {
+            background: linear-gradient(135deg, #00b4db 0%, #0083b0 100%);
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 10px 20px rgba(0, 131, 176, 0.3);
+            transition: transform 0.3s;
+            color: white !important;
+        }
+
+        .stat-card-red:hover, .stat-card-blue:hover { transform: translateY(-5px); }
+
+        .icon-box-glass {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        
+        .chart-card-red {
+            background: rgba(20, 20, 20, 0.6);
+            border: 1px solid #dc3545; 
+            border-radius: 20px;
+            box-shadow: 0 0 15px rgba(220, 53, 69, 0.5), 0 0 30px rgba(220, 53, 69, 0.2);
+            transition: background 0.5s ease;
+        }
+        
+        .chart-card-yellow {
+            background: rgba(20, 20, 20, 0.6);
+            border: 1px solid #ffc107; 
+            border-radius: 20px;
+            box-shadow: 0 0 15px rgba(255, 193, 7, 0.5), 0 0 30px rgba(255, 193, 7, 0.2); 
+            transition: background 0.5s ease;
+        }
+
+        
+        [data-bs-theme="light"] .chart-card-red {
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe3e3 100%); 
+            border: 1px solid #ffc9c9;
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.1);
+        }
+
+        [data-bs-theme="light"] .chart-card-yellow {
+            background: linear-gradient(135deg, #fffdf5 0%, #fff3cd 100%);
+            border: 1px solid #ffeeba;
+            box-shadow: 0 5px 15px rgba(255, 193, 7, 0.1);
+        }
+        
+        
+        [data-bs-theme="light"] .chart-title-text { color: #212529 !important; }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg glass-nav">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="dashboard.html" style="letter-spacing: 1px;">
+                <i class="bi bi-fire text-danger"></i> <span class="text-white">RED</span><span class="text-danger">LINE</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link active" href="dashboard.html">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tasks.html">Tasks</a></li>
+                    <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <a href="profile.html" class="btn btn-sm btn-outline-light rounded-pill px-3">
+                        <i class="bi bi-person-circle me-1"></i> Profile
+                    </a>
+                    <button class="btn btn-link text-secondary p-0" id="themeToggle"><i class="bi bi-moon-stars-fill fs-5" id="iconTheme"></i></button>
+                    <button id="logout" class="btn btn-danger btn-sm rounded-circle" title="Logout"><i class="bi bi-power"></i></button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+        <!-- 1. HERO BANNER -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="hero-banner text-white d-flex flex-column flex-md-row align-items-center align-items-md-start gap-4">
+                    <i class="bi bi-kanban hero-pattern"></i>
+
+                    <div class="flex-shrink-0 position-relative z-1">
+                        <img src="https://via.placeholder.com/150" id="dashPic" class="rounded-circle profile-img-glow">
+                        <a href="profile.html" class="btn btn-sm btn-dark position-absolute bottom-0 end-0 rounded-circle border border-secondary" style="width: 30px; height: 30px; padding: 0;">
+                            <i class="bi bi-pencil-fill small"></i>
+                        </a>
+                    </div>
+
+                    <div class="flex-grow-1 z-1 text-center text-md-start">
+                        <h6 class="text-uppercase text-white-50 fw-bold mb-1 ls-1">Welcome Back,</h6>
+                        <h1 class="display-5 fw-bold mb-1" id="dashName">Student</h1>
+                        <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-md-start mt-2">
+                            <span class="badge bg-black border border-secondary text-white fw-normal px-3 py-2">
+                                <i class="bi bi-card-heading me-2 text-danger"></i><span id="dashId">ID: ...</span>
+                            </span>
+                            <span class="badge bg-black border border-secondary text-white fw-normal px-3 py-2">
+                                <i class="bi bi-mortarboard-fill me-2 text-danger"></i><span id="dashCourse">...</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="z-1 align-self-center d-flex flex-column gap-2 w-100 w-md-auto mt-3 mt-md-0">
+                         <a href="tasks.html" class="btn btn-light fw-bold px-4 py-2 shadow rounded-pill w-100 text-center">
+                            <i class="bi bi-plus-lg text-danger me-1"></i> Add Task
+                         </a>
+                         <a href="projects.html" class="btn btn-outline-light fw-bold px-4 py-2 shadow rounded-pill w-100 text-center">
+                            <i class="bi bi-folder-plus me-1"></i> Add Project
+                         </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. STAT CARDS -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-6 col-lg-6">
+                <div class="card stat-card-red h-100 p-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="small text-uppercase mb-1 fw-bold opacity-75">Total Tasks</p>
+                            <h2 class="fw-bold mb-0" id="totalTasks">0</h2>
+                        </div>
+                        <div class="icon-box-glass p-3 rounded-circle">
+                            <i class="bi bi-list-check fs-4 text-white"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-6">
+                <div class="card stat-card-blue h-100 p-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="small text-uppercase mb-1 fw-bold opacity-75">Active Projects</p>
+                            <h2 class="fw-bold mb-0" id="totalProjects">0</h2>
+                        </div>
+                        <div class="icon-box-glass p-3 rounded-circle">
+                            <i class="bi bi-folder-fill fs-4 text-white"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. CHARTS SECTION -->
+        <div class="row g-4 mb-5">
+           
+            <div class="col-lg-6">
+                <div class="card chart-card-red h-100 p-4">
+                    <h5 class="fw-bold mb-4 chart-title-text text-white"><i class="bi bi-bullseye text-danger me-2"></i>Tasks Status</h5>
+                    <div style="height: 300px;">
+                        <canvas id="taskChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="card chart-card-yellow h-100 p-4">
+                    <h5 class="fw-bold mb-4 chart-title-text text-white"><i class="bi bi-pie-chart-fill text-warning me-2"></i>Project Priority</h5>
+                    <div style="height: 300px;">
+                        <canvas id="projectChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <!-- MALAYSIA FOOTER -->
+<footer class="text-center py-4 mt-5 border-top border-secondary text-secondary">
+    <div class="container">
+        <p class="mb-1 fw-bold">REDLINE SYSTEMS MALAYSIA</p>
+        <p class="small mb-1">Level 23, Menara TM, Jalan Pantai Baharu, 50672 Kuala Lumpur, Malaysia.</p>
+        <p class="small mb-0">&copy; 2025 Hak Cipta Terpelihara.</p>
+    </div>
+</footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

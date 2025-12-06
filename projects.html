@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Projects</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <style>
+        /* TRANSITION & THEME */
+        body { transition: background-color 0.5s ease, color 0.5s ease; }
+        
+        /* Light Mode */
+        [data-bs-theme="light"] body { background-color: #f8f9fa !important; color: #212529 !important; }
+        [data-bs-theme="light"] .table { color: #212529 !important; --bs-table-color: #212529; --bs-table-bg: transparent; }
+        [data-bs-theme="light"] .form-control, [data-bs-theme="light"] .form-select { background-color: #fff; color: #212529; border-color: #ced4da; }
+        
+        /* Dark Mode */
+        [data-bs-theme="dark"] body { background: linear-gradient(135deg, #000000 0%, #1a0505 100%) !important; color: #ffffff !important; }
+
+        /* GLASS NAVBAR */
+        .glass-nav { background: rgba(0, 0, 0, 0.7) !important; backdrop-filter: blur(10px); border-bottom: 1px solid rgba(220, 53, 69, 0.3); position: sticky; top: 0; z-index: 1000; }
+        .navbar-nav .nav-link { color: rgba(255, 255, 255, 0.7) !important; font-weight: 500; transition: all 0.3s ease; }
+        .navbar-nav .nav-link:hover { color: #fff !important; text-shadow: 0 0 10px rgba(220, 53, 69, 0.5); }
+        .navbar-nav .nav-link.active { color: #dc3545 !important; font-weight: bold; }
+        
+        /* TABLE & CARD */
+        .table-hover tbody tr:hover { background-color: rgba(220, 53, 69, 0.1); }
+        .card-table { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(5px); }
+        [data-bs-theme="light"] .card-table { background: #ffffff; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        
+        /* OVERDUE ANIMATION */
+        @keyframes pulse-red {
+            0% { text-shadow: 0 0 0 rgba(220, 53, 69, 0.4); }
+            50% { text-shadow: 0 0 10px rgba(220, 53, 69, 0.8); }
+            100% { text-shadow: 0 0 0 rgba(220, 53, 69, 0.4); }
+        }
+        .overdue-text {
+            color: #dc3545 !important;
+            font-weight: bold;
+            animation: pulse-red 2s infinite;
+        }
+
+        /* COMPLETED PROJECT STYLE (Untuk Effect Garis Potong) */
+        .project-completed td {
+            opacity: 0.5;
+            text-decoration: line-through; /* Garis potong bila siap */
+        }
+        .project-completed .btn {
+            opacity: 1 !important;
+            text-decoration: none !important;
+        }
+        
+        footer { font-size: 0.8rem; opacity: 0.7; }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg glass-nav">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="dashboard.html" style="letter-spacing: 1px;">
+                <i class="bi bi-fire text-danger"></i> <span class="text-danger">RED</span><span class="text-white">LINE</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon" style="filter: invert(1);"></span></button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tasks.html">Tasks</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="projects.html">Projects</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <a href="profile.html" class="text-decoration-none text-white d-flex align-items-center gap-2">
+                        <div class="bg-danger rounded-circle d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;"><i class="bi bi-person-fill small"></i></div>
+                        <span class="d-none d-md-block small fw-bold">Profile</span>
+                    </a>
+                    <div class="vr text-secondary mx-2"></div>
+                    <button class="btn btn-link text-secondary p-0" id="themeToggle"><i class="bi bi-moon-stars-fill fs-5" id="iconTheme"></i></button>
+                    <button id="logout" class="btn btn-sm btn-outline-danger px-3 rounded-pill">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="container mt-5">
+        <div class="row align-items-center mb-4">
+            <div class="col-md-6">
+                <h2 class="fw-bold">Project List</h2>
+                <!-- LEGEND ACTIONS (Updated dengan 'Done') -->
+                <small class="text-muted">
+                    Actions: 
+                    <span class="text-success fw-bold me-2"><i class="bi bi-check-lg"></i> Done</span>
+                    <span class="text-primary fw-bold me-2"><i class="bi bi-pencil-square"></i> Edit</span>
+                    <span class="text-danger fw-bold"><i class="bi bi-trash"></i> Delete</span>
+                </small>
+            </div>
+            <div class="col-md-6 d-flex justify-content-md-end gap-2">
+                <!-- SEARCH BAR -->
+                <div class="input-group" style="max-width: 300px;">
+                    <span class="input-group-text bg-transparent border-secondary text-secondary"><i class="bi bi-search"></i></span>
+                    <input type="text" id="searchProjectInput" class="form-control bg-transparent border-secondary text-body" placeholder="Search projects...">
+                </div>
+                
+                <button class="btn btn-danger shadow" data-bs-toggle="modal" data-bs-target="#projectModal">
+                    <i class="bi bi-folder-plus me-1"></i> New Project
+                </button>
+            </div>
+        </div>
+
+        <div class="card shadow-lg border-0 rounded-4 overflow-hidden card-table">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-dark text-uppercase small">
+                            <tr>
+                                <th class="py-3 ps-4">Project Name</th>
+                                <th class="py-3">Subject</th>
+                                <th class="py-3">Deadline</th>
+                                <th class="py-3">Priority</th>
+                                <th class="py-3">Status</th>
+                                <th class="py-3 text-end pe-4">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="projectTableBody">
+                            <!-- Javascript akan masukkan row di sini (termasuk butang Done, Edit, Delete) -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+<!-- MODAL PROJECT -->
+    <div class="modal fade" id="projectModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-danger border-top border-5">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold">Create New Project</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="projectForm">
+                        <div class="mb-3">
+                            <label class="form-label text-muted small fw-bold">PROJECT NAME</label>
+                            <input type="text" class="form-control" id="projName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted small fw-bold">SUBJECT CODE</label>
+                            <input type="text" class="form-control" id="projSubject" placeholder="e.g. IMS656" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted small fw-bold">DEADLINE</label>
+                            <input type="date" class="form-control" id="projDate" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted small fw-bold">PRIORITY</label>
+                            <select class="form-select" id="projPriority">
+                                <option value="Low">Low</option>
+                                <option value="Medium">Medium</option>
+                                <option value="High">High</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-danger w-100 fw-bold">SAVE PROJECT</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="text-center mt-5 mb-3">
+        <p class="mb-0 fw-bold">REDLINE SYSTEMS MALAYSIA</p>
+        <p class="mb-0">Level 23, Menara TM, 50672 Kuala Lumpur, Malaysia.</p>
+        <p>&copy; 2025 Hak Cipta Terpelihara.</p>
+    </footer>
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
