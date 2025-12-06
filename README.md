@@ -1,4 +1,7 @@
-REDLINE Task Management System 🔥
+NAME : NUR IMAMULHAQ BIN ANWARUL HAQ
+STUDENT ID : 2025172817
+
+REDLINE Task Management System 
 
 - Project Overview
 
